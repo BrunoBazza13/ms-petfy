@@ -2,6 +2,7 @@ package br.com.petfy.ms_agendamento.service;
 
 import br.com.petfy.ms_agendamento.clint.ClinicaClint;
 import br.com.petfy.ms_agendamento.clint.PetClint;
+import br.com.petfy.ms_agendamento.clint.ProcedimentoClient;
 import br.com.petfy.ms_agendamento.dto.AgendamentoDetalhadoDto;
 import br.com.petfy.ms_agendamento.dto.AgendamentoIdResponseDto;
 import br.com.petfy.ms_agendamento.dto.AgendamentoResponseDto;
@@ -25,6 +26,8 @@ public class AgendamentoService {
     private PetClint petClient;
     @Autowired
     private ClinicaClint clinicaClient;
+    @Autowired
+    private ProcedimentoClient procedimentoClient;
 
 
     @Transactional
@@ -47,8 +50,18 @@ public class AgendamentoService {
         novoAgendamento.setTutorId(tutorId);
         novoAgendamento.setStatus(StatusAgendamento.CONFIRMADO);
 
-
         Agendamento agendamentoSalvo = agendamentoRepository.save(novoAgendamento);
+
+        if (agendamentoResquestDto.guiaIds() != null && !agendamentoResquestDto.guiaIds().isEmpty()) {
+            try {
+                // Chama o ms-procedimentos para "dar baixa" nas guias
+                procedimentoClient.marcarGuiasComoAgendadas(agendamentoResquestDto.guiaIds());
+            } catch (Exception e) {
+                // Se esta chamada falhar, a transação inteira será desfeita
+                throw new RuntimeException("Não foi possível atualizar o status das guias: " + e.getMessage());
+            }
+        }
+
 
         return new AgendamentoResponseDto(agendamentoSalvo);
     }
@@ -113,6 +126,20 @@ public class AgendamentoService {
         System.out.print(agendamento.getPetId());
         return new AgendamentoIdResponseDto(agendamento);
 
+    }
+
+    @Transactional
+    public void finalizarAgendamento(UUID agendamentoId) {
+        Agendamento agendamento = agendamentoRepository.findById(agendamentoId)
+                .orElseThrow(() -> new RuntimeException("Agendamento com ID " + agendamentoId + " não encontrado."));
+
+        // Regra de negócio: Só pode finalizar uma consulta que estava CONFIRMADA.
+        if (agendamento.getStatus() != StatusAgendamento.CONFIRMADO) {
+            throw new IllegalStateException("Apenas agendamentos confirmados podem ser finalizados.");
+        }
+
+        agendamento.setStatus(StatusAgendamento.FINALIZADO);
+        agendamentoRepository.save(agendamento);
     }
 
 
