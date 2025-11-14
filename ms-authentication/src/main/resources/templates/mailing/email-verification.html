@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title>Verificação de E-mail</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        color: #333;
+        line-height: 1.6;
+    }
+    .container {
+        width: 90%;
+        max-width: 600px;
+        margin: 0 auto;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 25px;
+    }
+    .button {
+        background-color: #007bff;
+        color: #ffffff;
+        padding: 12px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        display: inline-block;
+        margin: 20px 0;
+        font-weight: bold;
+    }
+    .footer {
+        font-size: 0.9em;
+        color: #777;
+        margin-top: 20px;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+    .link {
+        word-break: break-all;
+        font-size: 0.8em;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!--
+    A variável 'firstName' vem do seu AccountVerificationEmailContext.
+    No seu caso, ela conterá o e-mail/login do usuário.
+  -->
+  <h2>Olá, <span th:text="${firstName}">Usuário</span>!</h2>
+
+  <p>Obrigado por se registrar no Petfy. Por favor, clique no botão abaixo para verificar sua conta e completar seu registro.</p>
+
+  <a th:href="${verificationURL}" class="button">
+    Verificar Minha Conta
+  </a>
+
+  <p>Se você não se registrou, por favor, ignore este e-mail.</p>
+  <p>Este link de verificação é válido por um tempo limitado.</p>
+
+  <div class="footer">
+    <p>Se o botão não funcionar, copie e cole o link abaixo no seu navegador:</p>
+    <p class="link" th:text="${verificationURL}">[URL_DE_VERIFICACAO]</p>
+  </div>
+</div>
+</body>
+</html>
+
