@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Registro Completo</title>
+    <!-- Você pode adicionar links de CSS aqui se quiser estilizar -->
+    <style>
+        body { font-family: Arial, sans-serif; display: grid; place-items: center; min-height: 80vh; background-color: #f4f4f4; }
+        .container { text-align: center; padding: 40px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .btn-primary { background-color: #007bff; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Verificação Concluída!</h2>
+    <p>Sua conta foi verificada com sucesso.</p>
+    <p>Você agora pode fazer login na sua conta.</p>
+
+    <!-- O th:href="@{/login}" cria o link para a página de login -->
+    <a th:href="@{/login}" class="btn btn-primary">Ir para o Login</a>
+</div>
+</body>
+</html>

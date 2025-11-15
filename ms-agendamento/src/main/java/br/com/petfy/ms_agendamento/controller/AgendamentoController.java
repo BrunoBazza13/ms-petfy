@@ -40,6 +40,7 @@ public class AgendamentoController {
         return ResponseEntity.ok(agendamentos);
     }
 
+
     @GetMapping("/{id}")
     public ResponseEntity<AgendamentoIdResponseDto> buscaVeterinarioPorId(@PathVariable UUID id) {
 
@@ -54,6 +55,12 @@ public class AgendamentoController {
 
 
         return ResponseEntity.status(HttpStatus.CREATED).body(agendamentoIdResponseDto);
+    }
+
+    @PutMapping("/{id}/finalizar")
+    public ResponseEntity<Void> finalizarAgendamento(@PathVariable UUID id) {
+        agendamentoService.finalizarAgendamento(id);
+        return ResponseEntity.ok().build();
     }
 
 }

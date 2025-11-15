@@ -16,7 +16,7 @@ import java.util.UUID;
 @FeignClient(name = "MS-CLINICA")
 public interface ClinicaClint {
 
-    @PutMapping("/clinica/{id}/agendar")
+    @PutMapping("/agendas/{id}/agendar")
     ResponseEntity<Void> agendarHorario(@PathVariable UUID id);
 
     @GetMapping("/clinica/agenda/by-ids")

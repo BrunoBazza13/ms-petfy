@@ -1,0 +1,162 @@
+services:
+
+  # 1. O Banco de Dados (PostgreSQL)
+  database:
+    image: postgres:15
+    container_name: petfy-db
+    environment:
+      - POSTGRES_USER=petfyadmin
+      - POSTGRES_PASSWORD=adminlocal
+      - POSTGRES_DB=petfydb
+    ports:
+      - "5432:5432"
+    networks:
+      - petfy-network
+
+  # 2. O Servidor Eureka (Service Register)
+  service-register:
+    image: brunobazza/microsservicopetfy-service-register:latest
+    build: ./ms-service-register
+    container_name: service-register
+    ports:
+      - "8761:8761"
+    environment:
+      - EUREKA_CLIENT_REGISTER_WITH_EUREKA=false
+      - EUREKA_CLIENT_FETCH_REGISTRY=false
+      - SPRING_DATASOURCE_URL=
+    networks:
+      - petfy-network
+
+  # 3. O API-Gateway
+  api-gateway:
+    image: brunobazza/microsservicopetfy-api-gateway:latest
+    build: ./ms-api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8082" # Expõe a porta 8082 do contentor como 8080 na máquina
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-register:8761/eureka/
+      - SPRING_DATASOURCE_URL=
+    depends_on:
+      - service-register
+    networks:
+      - petfy-network
+
+  # 4. ms-authentication
+  ms-authentication:
+    image: brunobazza/microsservicopetfy-ms-authentication:latest
+    build: ./ms-authentication
+    container_name: ms-authentication
+    ports:
+      - "8081:8081"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-register:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/petfydb
+      - SPRING_DATASOURCE_USERNAME=petfyadmin
+      - SPRING_DATASOURCE_PASSWORD=adminlocal
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
+    depends_on:
+      - service-register
+      - database
+    networks:
+      - petfy-network
+
+  # 5. ms-agendamento
+  ms-agendamento:
+    image: brunobazza/microsservicopetfy-ms-agendamento:latest
+    build: ./ms-agendamento
+    container_name: ms-agendamento
+    ports:
+      - "8082:8082"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-register:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/petfydb
+      - SPRING_DATASOURCE_USERNAME=petfyadmin
+      - SPRING_DATASOURCE_PASSWORD=adminlocal
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
+    depends_on:
+      - service-register
+      - database
+    networks:
+      - petfy-network
+
+  # 6. ms-clinica
+  ms-clinica:
+    image: brunobazza/microsservicopetfy-ms-clinica:latest
+    build: ./ms-clinica
+    container_name: ms-clinica
+    ports:
+      - "8083:8083" # Assumindo que a porta interna é 8083
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-register:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/petfydb
+      - SPRING_DATASOURCE_USERNAME=petfyadmin
+      - SPRING_DATASOURCE_PASSWORD=adminlocal
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
+    depends_on:
+      - service-register
+      - database
+    networks:
+      - petfy-network
+
+  # 7. ms-pet
+  ms-pet:
+    image: brunobazza/microsservicopetfy-ms-pet:latest
+    build: ./ms-pet
+    container_name: ms-pet
+    ports:
+      - "8084:8084"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-register:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/petfydb
+      - SPRING_DATASOURCE_USERNAME=petfyadmin
+      - SPRING_DATASOURCE_PASSWORD=adminlocal
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
+    depends_on:
+      - service-register
+      - database
+    networks:
+      - petfy-network
+
+  # 8. ms-procimento
+  ms-procimento:
+    image: brunobazza/microsservicopetfy-ms-procimento:latest
+    build: ./ms-procimento
+    container_name: ms-procimento
+    ports:
+      - "8085:8085"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-register:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/petfydb
+      - SPRING_DATASOURCE_USERNAME=petfyadmin
+      - SPRING_DATASOURCE_PASSWORD=adminlocal
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
+    depends_on:
+      - service-register
+      - database
+    networks:
+      - petfy-network
+
+  # 9. ms-validacrmv
+  ms-validacrmv:
+    image: brunobazza/microsservicopetfy-ms-validacrmv:latest
+    build: ./ms-validacrmv
+    container_name: ms-validacrmv
+    ports:
+      - "8086:8086"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-register:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/petfydb
+      - SPRING_DATASOURCE_USERNAME=petfyadmin
+      - SPRING_DATASOURCE_PASSWORD=adminlocal
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
+    depends_on:
+      - service-register
+      - database
+    networks:
+      - petfy-network
+
+# Define a rede privada para todos os contentores comunicarem
+networks:
+  petfy-network:
+    driver: bridge

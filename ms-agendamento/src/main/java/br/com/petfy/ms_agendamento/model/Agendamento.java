@@ -83,4 +83,6 @@ public class Agendamento {
     public void setId(UUID id) {
         this.id = id;
     }
+
+
 }
