@@ -16,6 +16,8 @@ public class Pet {
     private int idade;
     private char sexo;
     private double peso;
+    private String descricaoAlergia;
+    private  String alergia;
 
     @ManyToOne
     @JoinColumn(name = "tutor_id", nullable = false)
@@ -89,6 +91,30 @@ public class Pet {
 
     public void setRaca(Raca raca) {
         this.raca = raca;
+    }
+
+    public String getDescricaoAlergia() {
+        return descricaoAlergia;
+    }
+
+    public void setDescricaoAlergia(String descricaoAlergia) {
+        this.descricaoAlergia = descricaoAlergia;
+    }
+
+    public String getAlergia() {
+        return alergia;
+    }
+
+    public void setAlergia(String alergia) {
+        this.alergia = alergia;
+    }
+
+    public Tutor getTutor() {
+        return tutor;
+    }
+
+    public void setTutor(Tutor tutor) {
+        this.tutor = tutor;
     }
 }
 

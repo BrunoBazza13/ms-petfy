@@ -3,13 +3,6 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/MicrosservicoPetfy.iml" filepath="$PROJECT_DIR$/.idea/MicrosservicoPetfy.iml" />
-      <module fileurl="file://$PROJECT_DIR$/api-gateway/api-gateway/api-gateway.iml" filepath="$PROJECT_DIR$/api-gateway/api-gateway/api-gateway.iml" />
-      <module fileurl="file://$PROJECT_DIR$/ms-authentication/ms-authentication/ms-authentication.iml" filepath="$PROJECT_DIR$/ms-authentication/ms-authentication/ms-authentication.iml" />
-      <module fileurl="file://$PROJECT_DIR$/ms-clinica/ms-clinica/ms-clinica.iml" filepath="$PROJECT_DIR$/ms-clinica/ms-clinica/ms-clinica.iml" />
-      <module fileurl="file://$PROJECT_DIR$/ms-pet (1)/ms-pet/ms-pet.iml" filepath="$PROJECT_DIR$/ms-pet (1)/ms-pet/ms-pet.iml" />
-      <module fileurl="file://$PROJECT_DIR$/ms-procimento/ms-procimento/ms-procimento.iml" filepath="$PROJECT_DIR$/ms-procimento/ms-procimento/ms-procimento.iml" />
-      <module fileurl="file://$PROJECT_DIR$/ms-validacrmv/ms-validaCrmv/ms-validaCrmv.iml" filepath="$PROJECT_DIR$/ms-validacrmv/ms-validaCrmv/ms-validaCrmv.iml" />
-      <module fileurl="file://$PROJECT_DIR$/service-register/service-register/service-register.iml" filepath="$PROJECT_DIR$/service-register/service-register/service-register.iml" />
     </modules>
   </component>
 </project>

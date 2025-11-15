@@ -73,6 +73,18 @@ spring:
                 # Aplica o filtro de segurança (o nome deve corresponder à sua classe)
                 - name: Authentication
 
+            - id: ms-pet-route
+              uri: lb://MS-PET
+              predicates:
+                - Path=/especies/**
+
+
+            - id: ms-pet-route
+              uri: lb://MS-PET
+              predicates:
+                - Path=/racas/**
+
+
             - id: ms-validaCrmv-route
               uri: lb://MS-VALIDACRMV
               predicates:
@@ -80,8 +92,19 @@ spring:
 #              filters:
 #                 - name: Authentication
 
-
-
+          globalcors:
+            corsConfigurations:
+              '[/**]': # Aplica a regra a todas as rotas (/** é o padrão)
+                allowedOrigins:
+                  - "http://127.0.0.1:5500"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
+                allowCredentials: true
 # Configuração para o Gateway encontrar os outros serviços no Eureka
 eureka:
   instance:

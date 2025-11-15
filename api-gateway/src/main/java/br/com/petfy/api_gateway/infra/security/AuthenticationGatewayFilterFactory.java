@@ -75,6 +75,8 @@ public class AuthenticationGatewayFilterFactory extends AbstractGatewayFilterFac
                         "/clinica", List.of("ADMIN"),
                         "/agendas/disponibilidade", List.of("TUTOR"),
                         "/agendas/horarios", List.of("ADMIN"),
+                        "/racas/por-especie/{especieId}", List.of("TUTOR"),
+                        "/especies", List.of("TUTOR"),
                         "/geocoding", List.of("TUTOR"),
                         "/agendamentos", List.of("TUTOR"),
                         "/pets", List.of("TUTOR")
