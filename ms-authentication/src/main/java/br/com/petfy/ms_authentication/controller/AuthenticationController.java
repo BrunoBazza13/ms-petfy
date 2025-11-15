@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.thymeleaf.util.StringUtils;
 
-@CrossOrigin(origins = "*")
+
 @Controller
 @RequestMapping("/auth")
 public class AuthenticationController {
@@ -78,7 +78,7 @@ public class AuthenticationController {
 
     @ResponseBody
     @PostMapping("/cadastro/veterinario")
-    @CircuitBreaker(name = "", fallbackMethod = "erroAoCadastrarVeterinario")
+    //@CircuitBreaker(name = "", fallbackMethod = "erroAoCadastrarVeterinario")
     public ResponseEntity<String> cadastrarVeterinario(@RequestBody @Valid VeterinarioCadastroRequest dadosVeterinario) throws Exception {
         usuarioService.cadastrarVeterinario(dadosVeterinario);
         return ResponseEntity.status(HttpStatus.CREATED).build();

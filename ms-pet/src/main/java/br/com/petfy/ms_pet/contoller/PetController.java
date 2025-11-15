@@ -25,8 +25,6 @@ public class PetController {
     @Autowired
     private TutorService tutorService;
 
-
-
     @PostMapping
     public ResponseEntity<PetResponseDto> cadastrarPet(@RequestBody @Valid PetResquestDto petDto,
                                                        @RequestHeader("X-User-ID") String tutorIdStr) {

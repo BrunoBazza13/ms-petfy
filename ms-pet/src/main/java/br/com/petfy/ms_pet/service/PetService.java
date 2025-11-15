@@ -86,6 +86,8 @@ public class PetService {
                 petSalvo.getIdade(),
                 petSalvo.getSexo(),
                 petSalvo.getPeso(),
+                petSalvo.getAlergia(),
+                petSalvo.getDescricaoAlergia(),
                 racaDto
                // petSalvo.getTutorId()
                  // Passa o DTO da Raça completo
@@ -102,6 +104,8 @@ public class PetService {
                         pet.getIdade(),
                         pet.getSexo(),
                         pet.getPeso(),
+                        pet.getAlergia(),
+                        pet.getDescricaoAlergia(),
                         // Assumindo que raca e especie NUNCA são nulas aqui
                         new RacaDto(
                                 pet.getRaca().getId(),
@@ -130,7 +134,7 @@ public class PetService {
                 .orElseThrow(() -> new RuntimeException("Pet não encontrada com o ID: " + id));
 
         // 2. Converte a entidade para o DTO de resposta e o retorna.
-        return new PetResponseDto(pet.getId(), pet.getNome(), pet.getPorte(), pet.getIdade(), pet.getSexo(), pet.getPeso(), new RacaDto(pet.getRaca()));
+        return new PetResponseDto(pet.getId(), pet.getNome(), pet.getPorte(), pet.getIdade(), pet.getSexo(), pet.getPeso(), pet.getAlergia(), pet.getDescricaoAlergia(), new RacaDto(pet.getRaca()));
     }
 
 
